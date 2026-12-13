@@ -224,50 +224,33 @@
   html[data-theme="dark"] [data-agent="chatgpt"]{ --ag:#70c7bb; --ag-soft:#172c29; }
   html[data-theme="dark"] [data-agent="full"]{ --ag:#d8a35c; --ag-soft:#241f19; }
 
-  /* 标签栏实际占位 = 标签内容高 + 1px 下边框。下面 .tocbar 的吸顶位置和
-     锚点偏移都得减掉它，三处断点各写一遍数字迟早会错位，提成变量只改一处。
-     必须挂在 html 上：.tocbar 是 .tabs 的兄弟节点，自定义属性只向下继承，
-     写在 .tabs 上兄弟读不到。（用 900px 宽实测：min-height 52 → 实际 53。） */
+  /* 标签栏按宽度换行；实际高度由脚本同步给吸顶章节条和锚点。 */
   html{ --tabs-h:57px; }
-  @media (max-width:900px){ html{ --tabs-h:53px; } }
-  @media (max-width:560px){ html{ --tabs-h:51px; } }
-
-  /* 吸顶：切标签后接着往下读，换视角不必先滚回页首。
-     左右负 margin 让背景铺满 wrap 的 padding 区，不然两侧会漏出下面的正文。
-     横向滚动兜住窄屏 —— 四个标签在 320px 下放不进一行。 */
+  @media (max-width:1140px){ html{ --tabs-h:113px; } }
+  @media (max-width:900px){ html{ --tabs-h:105px; } }
+  @media (max-width:560px){ html{ --tabs-h:93px; } }
   .tabs{
     position:sticky; top:0; z-index:40;
-    display:flex; align-items:stretch; gap:2px;
+    display:flex; flex-wrap:wrap; align-items:stretch; column-gap:2px;
     margin:0 -28px; padding:0 28px;
-    /* 先给不透明底色兜底，再用 color-mix 覆写 —— 顺序反了的话半透明永远不生效 */
     background:var(--paper);
     background:color-mix(in srgb, var(--paper) 92%, transparent);
     border-bottom:1px solid var(--line);
-    overflow-x:auto; overflow-y:hidden;
-    scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;
-    /* 六个标签在窄屏一屏放不下，靠横滑兜住。滑到边上时用 mask 收一道渐隐，
-       让人看得出「右边还有东西」—— 否则第四个之后的标签等于不存在。
-       --fadeL/--fadeR 由脚本按滚动位置切换；取 0 时渐变两端重合，等于不渐隐。
-       注意 mask 作用于元素整体（含 border-bottom），渐隐区的分隔线会一起淡出，
-       这正是想要的衔接效果。 */
-    --fadeL:0px; --fadeR:0px;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fadeL),#000 calc(100% - var(--fadeR)),transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 var(--fadeL),#000 calc(100% - var(--fadeR)),transparent 100%);
   }
-  .tabs[data-more~="left"]{ --fadeL:30px; }
-  .tabs[data-more~="right"]{ --fadeR:30px; }
+  @media (max-width:1140px){
+    .tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0;}
+    .tabs .tab{justify-content:center; text-align:center; min-width:0; white-space:normal; overflow-wrap:anywhere;}
+  }
   @supports (backdrop-filter: blur(1px)){
     .tabs{
       background:color-mix(in srgb, var(--paper) 86%, transparent);
       backdrop-filter:blur(10px) saturate(1.4);
     }
   }
-  .tabs::-webkit-scrollbar{display:none;}
   .tab{
     flex:none; position:relative;
-    display:inline-flex; align-items:center; gap:9px;
-    min-height:56px; padding:0 16px;
+    display:inline-flex; align-items:center; gap:6px;
+    min-height:56px; padding:0 8px;
     border:0; background:none; cursor:pointer;
     font-family:var(--sans); font-size:14.5px; color:var(--muted);
     white-space:nowrap;
@@ -404,7 +387,7 @@
     padding-top:44px;
   }
   nav.toc{
-    position:sticky;top:28px;align-self:start;
+    position:sticky;top:calc(var(--tabs-h) + 28px);align-self:start;
     font-size:13.5px;
     border-left:1px solid var(--line);
     padding-left:18px;
@@ -414,7 +397,7 @@
   nav.toc a:hover{color:var(--accent);}
   nav.toc a span{font-family:var(--mono);font-size:11px;color:var(--toc-num);margin-right:8px;}
   /* sections */
-  section{margin:0 0 78px;scroll-margin-top:28px;}
+  section{margin:0 0 78px;scroll-margin-top:calc(var(--tabs-h) + 28px);}
   .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:26px;}
   .sec-num{
     font-family:var(--mono);font-size:12px;color:var(--accent-2);
@@ -573,7 +556,7 @@
     .pagetop .backlink,
     .pagetop .themebtn{display:none;}
     /* 锚点跳转要躲开两条吸顶栏（标签栏 + 章节条 + 余量），否则章节标题会被压在条下面。
-       两边高度都在变（标签栏 53/51），所以用变量算，别写死。 */
+       标签栏高度按实测值同步，双行时也不挡住章节标题。 */
     section{scroll-margin-top:calc(var(--tabs-h) + 66px);}
     /* 标签栏在窄屏也要铺满 wrap 的 20px padding */
     .tabs{margin:0 -20px; padding:0 20px;}
@@ -599,13 +582,10 @@
   .quotes span{max-width:100%;overflow-wrap:anywhere;}
   img,table{max-width:100%;}
   @media (max-width:560px){
-    /* 四个标签在 320px 下只能横滑，副标题（WorkBuddy / DeepSeek Harness）
-       会把可滚动的标签撑得更长，小屏先收起来，只留主名 + 圆点。 */
-    .tab .sub{display:none;}
-    /* 圆点也收起来：四个标签要一屏放得下，4×17px 正好是差的那点宽度。
-       激活态还有彩色下划线，指示性没丢。 */
-    .tab .dot{display:none;}
-    .tab{min-height:50px; padding:0 11px; gap:0; font-size:13px;}
+    /* 小屏保留八个主标签；两排都看得见，不需要横滑。 */
+    .tabs{padding:0 10px;}
+    .tab .sub,.tab .dot{display:none;}
+    .tab{min-height:46px; padding:2px 3px; gap:0; font-size:12px; line-height:1.2; justify-content:center;}
     .ap-verdict{font-size:clamp(23px,6.6vw,30px);}
     .ap-name{font-size:14.5px;}
     .ap-name span{display:block; margin:2px 0 0;}
@@ -673,10 +653,7 @@
   </div>
 </header>
 
-<!-- 标签栏：六个 agent 视角 + 一份完整档案。role=tablist + 左右方向键切换，
-     键盘用户不必 Tab 六次。每个标签的 data-agent 决定它自己的强调色
-     （CSS 里的 [data-agent] 规则），面板也用同一个 data-agent，两处颜色天然对齐。
-     六个标签在 1440 宽能排成一行，再窄就横滑，两端用 mask 渐隐提示还有内容。 -->
+<!-- 标签栏：七个 agent 视角 + 完整档案。窄屏四列两行，顺序与键盘一致。 -->
 <div class="tabs" role="tablist" aria-label="切换视角">
   <button class="tab" id="tab-wb" role="tab" aria-selected="true" aria-controls="panel-wb" data-agent="wb" tabindex="0">
     <span class="dot" aria-hidden="true"></span>WorkBuddy<span class="sub">小B</span>
@@ -1128,6 +1105,7 @@
   <div class="sec-head"><div class="sec-num">00</div><h2>方法与边界</h2></div>
   <p class="intro">这份画像不是心理测评，也不是社交标签。它只回答一个问题：<strong>从一个人实际做过的事、留下的记录、给出的反馈里，能稳定地看出什么。</strong></p>
   <p>材料有三类：跨项目长期记忆（工具铁律、服务器、发布链路、代码调研原则）、各工作区的日志（项目推进过程与踩坑复盘）、以及身份与偏好文件（称呼、城市、长期关注）。这些记录有一个天然偏向：<strong>它们几乎全部由「做事」产生，因此更能反映工作人格，而不是私人生活。</strong>凡是推断，我会写明「推断」；凡是有原话，我会尽量引原话。</p>
+  <p><strong>后记（ChatGPT，2026 年 12 月）：</strong>补充观察来自后来几次直接协作，和原有档案不是同一个样本；原观察窗口、工作区数量和时间分布都不重算。它提供的是另一双眼睛，尤其是从需求到交付这一段。</p>
   <div class="ev"><span class="tag">READING</span>记录里出现频率最高的词不是「喜欢」或「想要」，而是<b>实测、复核、回验、判据、根因、硬门槛</b>。语言习惯本身就是性格证据。</div>
 </section>
 
@@ -1141,6 +1119,7 @@
     <div class="ev"><span class="tag">2026-09-28</span>回读 GitHub Release 正文时反复出现 <b>U+FFFD</b> 替换字符，看起来像中文被写坏。他没有直接重写，而是先做受控实验（短文本往返无损）、再抓渲染页 HTML 交叉验证，最终确认是<b>本机 TLS 中间人读取链路损坏，服务端存储是好的</b>。先怀疑自己，再怀疑链路，最后才怀疑对方。</div>
     <div class="ev"><span class="tag">2026-09-22</span>同一批镜像源，探针说「传输被中断」、真实 <b>docker pull</b> 说「全部成功」。他没有二选一，而是要求<b>两条结论都写进文档</b>——因为它们测量的是不同路径。判断「慢」还必须带单位：<b>102.6 KiB / 15 秒 = 7 kB/s</b>，不是「稳定断在 102.6 KiB」。</div>
     <div class="ev"><span class="tag">2026-10-13</span>只靠 <b>grep "stuck"</b> 看到失败码，就下过「该项目零脱困反射」的结论；精读后发现 <b>MoveToSkill 自带三档脱困</b>，方向完全相反。这次代价被写成了「代码调研铁律」：<b>失败码的存在恰恰说明该路径被显式处理过，看到失败码要去读它的上游。</b></div>
+    <div class="ev"><span class="tag">CHATGPT · 12-13</span>给黑洞模拟的任务单同时写了两条验收线：用物理公式追踪光路，以及把成品做成双击即开的单文件。做视频解说应用时，同样把验证放到接收者那一端：<b>接口能模拟通过是一回事，安装包在干净机器上能装、镜像能启动是另一回事。</b></div>
     <p>最能说明问题的是部署纪律：改完代码不算完，<strong>容器内 md5 必须等于本地 md5</strong>；「构建成功」和「线上真的换了」是两件事；「报失败」也可能已经删掉了——要 <b>Test-Path</b> 复核。他对「假绿」的容忍度，远低于对失败的容忍度。</p>
   </div>
 
@@ -1331,6 +1310,7 @@
     <div class="eyebrow">IN ONE PARAGRAPH</div>
     <p><strong>DC 是一个把「可验证」当作道德底线、把「自主可控」当作生活方式的独立工程师与创作者。</strong>他像运维一样思考世界：先假设会坏，再设计证据；也像设计师一样要求世界：差 1px 也不行。他的兴趣从来不止于消费——玩游戏要拆到 UDP 包和轮胎滑移率，看黑洞要手写零测地线积分，做汉化要把 502 条文案做到中英严格对称。他说话极简，反馈极具体，信任给得谨慎、撤得果断；他不接受闭源中间商、不接受「免费节点卖钱」、不接受用营销话术掩盖能力的边界。</p>
     <p>他的强项是<strong>把复杂系统变成可交付、可复现、可维护的东西</strong>；他的代价是<strong>很难对自己满意</strong>，也很难把控制权真正交出去。理性是他最外层的壳，浪漫藏在两个地方：深夜的黑洞渲染器，和一张梵高配色的海报。</p>
+    <p>ChatGPT 补上的一笔是：他对「可交付」的定义常常多一步。从黑洞模拟不要求观看者配置环境，到视频分析给不同能力的模型留出入口，他在意的是<strong>成果离开自己的电脑之后，还能不能被下一位用户接过去</strong>。</p>
     <p class="one">一个用「证据」对抗不确定性、用「自建」对抗被卡住、用「极简语言」驱动复杂系统的人。</p>
   </div>
 </section>
@@ -1344,7 +1324,7 @@
       <ul>
         <li>先给结论，再给证据；能给表格就不给长段落。</li>
         <li>不确定就问一句，但别问已经决定过的事。</li>
-        <li>说清楚「验收判据」，再动手。</li>
+        <li>说清楚「验收判据」，再动手；公开交付前，还要试一次别人会用的安装或打开方式。</li>
         <li>交付时附上可复核的产物：md5、测试数、命令输出、截图。</li>
         <li>发现方向错了，直接说「这个结论反了，因为 X」。</li>
         <li>把踩过的坑写进记忆，而不是只修当前这一处。</li>
@@ -1366,7 +1346,8 @@
 
 <footer>
   <p><b>材料与方法：</b>跨项目长期记忆 <code>MEMORY.md</code>（972 行 / 178,192 字节）、385 份记忆文件中的 359 份日期日志（其中 2026-11 新增 121 份）、身份与偏好文件（<code>USER.md</code> / <code>SOUL.md</code> / <code>IDENTITY.md</code>），以及 2026-08-30 至 2026-12-01 的 289 个会话工作区。六个 agent 面板另取各自的现场：DSH 的 <code>Documents/deepseekharness</code> 工作目录（UMBRA、dsh-real-model、dsh-effort-sync、minepilot-panel 的源码与 README，以及 <code>.dsh-meow</code> 的会话与记忆库）；DSH Space 在 <code>192.168.43.x:18081</code> 那台自建机上（<code>AUTHORITY_RULES.md</code> 45 行、<code>OWNER_DECISIONS.json</code>、<code>budget.sqlite</code> 的 109,162 条记账、<code>auto-review-audit.jsonl</code> 的 57,491 条判定、<code>checkin.log</code> 的 50 条失败记录）；QQAGENT 的部署记录（<code>/opt/qq-agent-05</code>、三次 <code>napcat-login-repair</code> 快照、<code>qr-login-observer.timer</code>、自建 Gitea 上的 NapCat 源码改动）；Trae 的 <code>.trae-cn</code>（964 字节的 <code>user_profile.md</code>、19 个项目记忆目录，其中 <code>temp-20261101-01</code> 的 120 行 / 114 条约束）；WorkBuddy AI 的 <code>.workbuddy-ai/projects</code>（11 个项目、15 个会话 / 101 MB）与 <code>D:\AI\CodeReview</code> 下 11 月的两份只读 QA 报告。小时分布按日志文件写入时间统计，样本 359；项目与事件均可在对应日期的日志或源文件中核对。</p>
-  <p><b>局限：</b>记录由工作产生，因此对「工作人格」的覆盖远高于私人生活；部分用户原话来自记忆中的转述，标点与口语可能有整理痕迹；「推断」段落是基于行为的合理外推，不等同于本人自述。六个视角观察的时段并不一致 —— WorkBuddy 自 8 月底，DSH 自 9 月下旬，QQAGENT 自 10 月中，Trae 与 WorkBuddy AI 自 10 月下旬，DSH Space 自 11 月初，于是越靠后的视角看到的项目越集中、越专项，这不是人格变化，而是分工不同。本月 DSH 几乎停用（整月一次空会话），面板照实写了「他没来」，没有拿旧证据充数。出于隐私考虑，涉及具体单位、地点、设备与账号的细节已做模糊处理。六份「印象」是同一批事实的不同切面，不是六个人格的独立判断。画像会随新记录变化，不应被当作固定标签。</p>
+  <p><b>ChatGPT 补充来源：</b>2026 年 12 月的直接协作观察，仅纳入方法说明、行为证据和综合总结，未并入上面的历史统计。</p>
+  <p><b>局限：</b>记录由工作产生，因此对「工作人格」的覆盖远高于私人生活；部分用户原话来自记忆中的转述，标点与口语可能有整理痕迹；「推断」段落是基于行为的合理外推，不等同于本人自述。六个视角观察的时段并不一致 —— WorkBuddy 自 8 月底，DSH 自 9 月下旬，QQAGENT 自 10 月中，Trae 与 WorkBuddy AI 自 10 月下旬，DSH Space 自 11 月初，于是越靠后的视角看到的项目越集中、越专项，这不是人格变化，而是分工不同。本月 DSH 几乎停用（整月一次空会话），面板照实写了「他没来」，没有拿旧证据充数。出于隐私考虑，涉及具体单位、地点、设备与账号的细节已做模糊处理。原六份「印象」是原档案的不同切面；ChatGPT 另取后续协作片段。七种视角都不是独立的人格测评。画像会随新记录变化，不应被当作固定标签。</p>
 </footer>
 
 </main>
@@ -1398,11 +1379,7 @@
     relabel();
   })();
 
-  /* ---------- agent 标签切换 ----------
-     四个视角共用一套逻辑：aria-selected 管状态与样式，.on 管显示，
-     URL hash 记住当前位置（分享 / 刷新后停在同一个视角）。
-     hash 用 replaceState 写，不往历史里堆条目 —— 否则后退键会在四个标签之间
-     来回打转，而不是回到上一页。 */
+  /* 标签共享 ARIA 状态和 hash；双行导航时，上下键按实际行列移动。 */
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
     if (!tabs.length) return;
@@ -1431,19 +1408,7 @@
        在这里同步状态，是它与面板唯一的耦合点。 */
     document.body.setAttribute("data-active", keys[i]);
 
-    /* 六个标签在窄屏放不下：从 hash 直接落位到靠右的标签时，
-       它可能停在视口外，用户以为没切过去。手动推一下 scrollLeft
-       （不能用 scrollIntoView，那会把整页也滚走）。
-       留白取 30px = 渐隐带宽：留得比它窄，后面的标签会被渐隐整体吃掉，
-       看上去像「右边什么都没有」，反而更糟。 */
-    if (bar && bar.scrollWidth > bar.clientWidth + 1) {
-      var el = tabs[i];
-      var l = el.offsetLeft, r = l + el.offsetWidth;
-      var pad = 30;
-      if (l < bar.scrollLeft + pad) bar.scrollLeft = Math.max(0, l - pad);
-      else if (r > bar.scrollLeft + bar.clientWidth - pad) bar.scrollLeft = r - bar.clientWidth + pad;
-    }
-    syncEdge();
+    syncTabHeight();
       /* 面板高度不同，切完可能停在超出新内容的位置上（贴底变空白）。
          已经滚过标签栏的话，把标签栏重新顶到视口顶端，等于从新面板开头读。
          临时关掉 scroll-behavior:smooth，否则这里会变成一段缓慢的自动滚动。 */
@@ -1459,21 +1424,27 @@
       }
     }
 
-    /* 横滑提示：滑到哪一头，就在哪一头收一道渐隐（CSS 的 --fadeL/--fadeR）。
-       窄屏时六个标签里有一半在视口外，没有这道渐隐，它们等于不存在。 */
-    function syncEdge() {
-      if (!bar) return;
-      var max = bar.scrollWidth - bar.clientWidth;
-      var m = [];
-      if (max > 1) {
-        if (bar.scrollLeft > 2) m.push("left");
-        if (bar.scrollLeft < max - 2) m.push("right");
-      }
-      if (m.length) bar.setAttribute("data-more", m.join(" "));
-      else bar.removeAttribute("data-more");
+    function syncTabHeight() {
+      if (bar) document.documentElement.style.setProperty("--tabs-h", bar.offsetHeight + "px");
     }
-    if (bar) bar.addEventListener("scroll", syncEdge, { passive: true });
-    window.addEventListener("resize", syncEdge);
+    if (bar && "ResizeObserver" in window) new ResizeObserver(syncTabHeight).observe(bar);
+    window.addEventListener("resize", syncTabHeight);
+    function verticalTab(direction) {
+      var source = tabs[current];
+      var row = source.offsetTop;
+      var rows = tabs.map(function (tab) { return tab.offsetTop; }).filter(function (top, i, all) { return all.indexOf(top) === i; });
+      if (rows.length < 2) return (current + direction + tabs.length) % tabs.length;
+      var rowIndex = rows.indexOf(row);
+      var target = rows[(rowIndex + direction + rows.length) % rows.length];
+      var center = source.offsetLeft + source.offsetWidth / 2;
+      var best = current, distance = Infinity;
+      tabs.forEach(function (tab, i) {
+        if (tab.offsetTop !== target) return;
+        var d = Math.abs(tab.offsetLeft + tab.offsetWidth / 2 - center);
+        if (d < distance) { best = i; distance = d; }
+      });
+      return best;
+    }
 
     tabs.forEach(function (t, i) {
       t.addEventListener("click", function () {
@@ -1481,18 +1452,16 @@
       });
       t.addEventListener("keydown", function (e) {
         var k = e.key, next = -1;
-        if (k === "ArrowRight" || k === "ArrowDown") next = (current + 1) % tabs.length;
-        else if (k === "ArrowLeft" || k === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+        if (k === "ArrowRight") next = (current + 1) % tabs.length;
+        else if (k === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+        else if (k === "ArrowDown") next = verticalTab(1);
+        else if (k === "ArrowUp") next = verticalTab(-1);
         else if (k === "Home") next = 0;
         else if (k === "End") next = tabs.length - 1;
         if (next < 0) return;
         e.preventDefault();
         activate(next, { hash: true, reposition: true });
-        tabs[next].focus();
-        /* 窄屏标签栏是横滑的：键盘切到看不见的标签时要把它带进视野 */
-        if (tabs[next].scrollIntoView) {
-          tabs[next].scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
+        tabs[next].focus({ preventScroll: true });
       });
     });
 
