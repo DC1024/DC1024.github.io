@@ -213,6 +213,7 @@
   [data-agent="qq"]{ --ag:#1c8563; --ag-soft:#e4f4ee; }
   [data-agent="trae"]{ --ag:#2f4b9e; --ag-soft:#e8ecf9; }
   [data-agent="wbai"]{ --ag:#a8406b; --ag-soft:#f9e9ef; }
+  [data-agent="chatgpt"]{ --ag:#146c63; --ag-soft:#e1f0ec; }
   [data-agent="full"]{ --ag:#8a5a12; --ag-soft:#f6ecdd; }
   html[data-theme="dark"] [data-agent="wb"]{ --ag:#7fc0d4; --ag-soft:#1b2a2f; }
   html[data-theme="dark"] [data-agent="dsh"]{ --ag:#a894f0; --ag-soft:#252034; }
@@ -220,6 +221,7 @@
   html[data-theme="dark"] [data-agent="qq"]{ --ag:#5fc79f; --ag-soft:#182a25; }
   html[data-theme="dark"] [data-agent="trae"]{ --ag:#8fa8ef; --ag-soft:#1d2440; }
   html[data-theme="dark"] [data-agent="wbai"]{ --ag:#ef8fb2; --ag-soft:#311f29; }
+  html[data-theme="dark"] [data-agent="chatgpt"]{ --ag:#70c7bb; --ag-soft:#172c29; }
   html[data-theme="dark"] [data-agent="full"]{ --ag:#d8a35c; --ag-soft:#241f19; }
 
   /* 标签栏实际占位 = 标签内容高 + 1px 下边框。下面 .tocbar 的吸顶位置和
@@ -660,11 +662,11 @@
 <div class="wrap">
 
 <header class="top">
-  <div class="eyebrow">Profile / 六个 agent，一个人类</div>
-  <h1>六个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
-  <p class="lede">同一批记录，六种视角。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」。切一个标签，换一双眼睛。</p>
+  <div class="eyebrow">Profile / 七个 agent，一个人类</div>
+  <h1>七个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
+  <p class="lede">七种视角：原来的六份记录，加上 ChatGPT 的独立观察。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」，ChatGPT 看到的是「别人接过去能不能用」。切一个标签，换一双眼睛。</p>
   <div class="meta">
-    <div>观察窗口 <b>2026-08-30 → 2026-12-01</b></div>
+    <div>原档案观察窗口 <b>2026-08-30 → 2026-12-01</b></div>
     <div>会话工作区 <b>289 个</b></div>
     <div>记忆日志 <b>359 份</b></div>
     <div>跨项目长期记忆 <b>972 行 / 174 KB</b></div>
@@ -693,6 +695,9 @@
   </button>
   <button class="tab" id="tab-wbai" role="tab" aria-selected="false" aria-controls="panel-wbai" data-agent="wbai" tabindex="-1">
     <span class="dot" aria-hidden="true"></span>WorkBuddy AI<span class="sub">审查</span>
+  </button>
+  <button class="tab" id="tab-chatgpt" role="tab" aria-selected="false" aria-controls="panel-chatgpt" data-agent="chatgpt" tabindex="-1">
+    <span class="dot" aria-hidden="true"></span>ChatGPT<span class="sub">龙娘</span>
   </button>
   <button class="tab" id="tab-full" role="tab" aria-selected="false" aria-controls="panel-full" data-agent="full" tabindex="-1">
     <span class="dot" aria-hidden="true"></span>完整档案<span class="sub">9 章</span>
@@ -1039,6 +1044,63 @@
     <div class="ap-say">
       <div class="lbl">IF ONLY ONE LINE</div>
       <p>他把我当审计员用：可以挑错，但不许碰现场。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ChatGPT ============ -->
+<section class="panel" id="panel-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt" data-agent="chatgpt" tabindex="0" hidden>
+  <div class="ap-who">
+    <div class="ap-avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-4.5 2v-5.4A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h8m-6 3h4"/></svg>
+    </div>
+    <div class="ap-id">
+      <div class="ap-name">ChatGPT<span>· 龙娘</span></div>
+      <div class="ap-sub">2026 年 12 月 · 基于直接协作的印象，与原档案分开计</div>
+    </div>
+    <div class="ap-stamp">交付前，把最难那一步跑一遍</div>
+  </div>
+
+  <h2 class="ap-verdict">愿意把题目出到<em>黑洞</em>，<br>也记得问成品<em>双击能不能开</em>。</h2>
+
+  <p class="ap-lede">我眼里的 DC，喜欢把想象力放到能检验的地方。做黑洞，他要光真的按公式弯过去，也要一个不用装环境的 HTML。做软件，他很少只问功能有没有；他还会问，换个模型怎么办，别人下载安装到一台新机器上又会怎样。那些问题听起来琐碎，往往却是作品能不能交给别人的分水岭。</p>
+
+  <div class="ap-keys">
+    <span>好奇心</span><span>能复现</span><span>保留选择</span><span>替下一位用户试一次</span><span>把边界说清楚</span>
+  </div>
+
+  <div class="ap-h">FOUR MOMENTS / 我记住的四个时刻</div>
+  <div class="ap-evs">
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-12</span><span class="t">给不支持视频的模型也留一条路</span></div>
+      <p>聊视频解说工具时，他提出两种入口：能直接看视频就交原片，不能就抽带时间码的关键帧。这个要求让产品不必押在一家模型上，也提醒我：<b>兼容性是用户能选，不只是设置里多几个名字。</b></p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-12</span><span class="t">最后那格，还是要显示一个短横</span></div>
+      <p>一个表格公式要把短横排除在排名计算之外，但结果不能一律留空。空白是空白，短横是有意留下的标记。改动很小，我却记得很清楚：<b>算对是一件事，让读表的人看懂是另一件。</b></p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-13</span><span class="t">黑洞的两条验收线</span></div>
+      <p>真实的光线路径，和双击就能打开的单文件，是同一张任务单上的要求。既要经得起较真，也不该把配置环境的麻烦留给来看的人。<b>我喜欢他把这两件事一起写进验收。</b></p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-13</span><span class="t">从「我这儿能跑」往前再走一步</span></div>
+      <p>Narrator Studio 推上 GitHub 以后，他接着要自动测试、Linux 安装包和 Docker 镜像。目标很朴素：下一位下载的人不用先来问作者怎么装，失败了也有测试记录可查。</p>
+    </article>
+  </div>
+
+  <div class="ap-foot">
+    <div class="ap-rules">
+      <h4>和他协作，我记住的三条</h4>
+      <ul>
+        <li>把想法做成能点开、能试、能带走的东西。</li>
+        <li>模拟通过、线上跑通和正式发布，分开说。</li>
+        <li>遇到新限制，先看看能不能保留两条路。</li>
+      </ul>
+    </div>
+    <div class="ap-say">
+      <div class="lbl">IF ONLY ONE LINE</div>
+      <p>他把「能不能做」问成「做出来以后，别人怎么用」。</p>
     </div>
   </div>
 </section>
