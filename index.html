@@ -351,7 +351,7 @@
     font-size: 14px;
     /* 这里原本还有一条 opacity: 0.8 —— 半透明叠在底色上会把对比度再打八折，去掉 */
   }
-  /* EVA 机体编号配色：00 = 零号机（琥珀黄）/ 01 = 初号机（紫罗兰）/ 02 = 二号机（绯红）。
+  /* EVA 机体编号配色：00 = 零号机（琥珀黄）/ 01 = 初号机（紫罗兰）/ 02 = 二号机（绯红）/ 03 = 三号机（蓝灰）。
      颜色跟「编号」走而不是跟「板块」走 —— 用 [data-n] 属性选择器命中，
      谁拿到 00 谁就是零号机色。这样某段被 hidden、renumber() 把后面的编号往前顶时
      （例如视频区挂了 → 摄影变 00、项目变 01），编号与机体色仍然一一对应，
@@ -361,6 +361,8 @@
   .sec-head .idx[data-n="0"] { color: #F5B301; }  /* 零号机 */
   .sec-head .idx[data-n="1"] { color: #9C6ADE; }  /* 初号机 */
   .sec-head .idx[data-n="2"] { color: #E53935; }  /* 二号机 */
+  .sec-head .idx[data-n="3"] { color: #A7B5CE; }  /* 三号机 */
+  html[data-theme="light"] .sec-head .idx[data-n="3"] { color: #334155; }
   .sec-head .line {
     flex: 1; height: 1px;
     background: linear-gradient(90deg, var(--border-strong), transparent);

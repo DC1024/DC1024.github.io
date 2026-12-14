@@ -126,9 +126,11 @@
   .m0 { color: #F5B301; }
   .m1 { color: #9C6ADE; }
   .m2 { color: #E53935; }
+  .m3 { color: #A7B5CE; }
   html[data-theme="light"] .m0 { color: #A86F00; }
   html[data-theme="light"] .m1 { color: #7A4BC8; }
   html[data-theme="light"] .m2 { color: #C62828; }
+  html[data-theme="light"] .m3 { color: #334155; }
   .hint {
     color: var(--faint);
     font-size: 12.5px;
@@ -295,7 +297,8 @@
     <div class="qa" id="qa">
       <p class="q">
         这个网站每个板块标题前都有一组彩色数字：<span class="mark m0">00</span> 是琥珀黄、
-        <span class="mark m1">01</span> 是紫罗兰、<span class="mark m2">02</span> 是绯红。
+        <span class="mark m1">01</span> 是紫罗兰、<span class="mark m2">02</span> 是绯红、
+        <span class="mark m3">03</span> 是蓝灰。
         你知道这组配色的灵感，来自哪部作品吗？
       </p>
       <p class="hint">填作品名就行 —— 缩写、译名、原文都认。</p>
@@ -314,7 +317,7 @@
 
     <!-- 解锁区：默认 display:none，答对后就地展示，不再跳转 -->
     <div class="unlock" id="unlock">
-      <p class="unlock-lead">答对了 —— 是《新世纪福音战士》。首页那三个数字，就是三台 EVA 的编号：</p>
+      <p class="unlock-lead">答对了 —— 是《新世纪福音战士》。首页的 00 到 03，取自这四台 EVA 的机体编号：</p>
       <ul class="evas">
         <li>
           <span class="evas-n m0">00</span>
@@ -335,6 +338,13 @@
           <div>
             <p class="evas-t">二号机<em>明日香 · 第二适格者</em></p>
             <p class="evas-d">绯红色先行量产型，实战主力；明日香只肯承认它是自己的机体。</p>
+          </div>
+        </li>
+        <li>
+          <span class="evas-n m3">03</span>
+          <div>
+            <p class="evas-t">三号机<em>铃原冬二（TV 版）／式波·明日香（《破》）</em></p>
+            <p class="evas-d">机身是近黑的深靛蓝。网页用浅色主题的深蓝灰、深色主题的银蓝灰来呼应它。</p>
           </div>
         </li>
       </ul>
