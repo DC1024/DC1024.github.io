@@ -766,6 +766,19 @@
   html.js .pane:not(.ready) > .scroll-hint { visibility: hidden; }
   /* 分屏内的板块不再需要自己的上下留白，垂直位置由分屏居中决定 */
   .pane #videos, .pane #photos, .pane #projects, .pane #ai { padding-top: 0; padding-bottom: 0; }
+  .ai-credit {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 5px 12px;
+    padding-top: 12px;
+    margin: 12px 0;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .ai-credit dt { color: var(--muted); }
+  .ai-credit dt small { display: block; font-size: 11px; }
+  .ai-credit dd { color: var(--text); overflow-wrap: anywhere; }
   /* .snap 由 JS 在分屏脚本初始化时加上（见 pageSync.syncSnap）。
      早期版本只在「每一屏都装得进视口」时才加，怕 mandatory 把超高屏的内容卡在屏外；
      2026-10-05 实测证明不会（项目屏高出视口 1080px 时仍能停在其间、仍能滚到底），
@@ -965,7 +978,7 @@
       <a href="#videos">视频</a>
       <a href="#photos">摄影</a>
       <a href="#projects">项目</a>
-      <a href="#ai" aria-label="AI 作品">AI</a>
+      <a href="#ai">AI作品</a>
     </div>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换日间/夜间主题" title="切换主题">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -1210,6 +1223,11 @@
         <span class="ptag">Simulation · Three.js</span>
         <h3>UMBRA · 本影</h3>
         <p>实时黑洞模拟：旋转视角，观察引力透镜与吸积盘的多重像。</p>
+        <dl class="ai-credit">
+          <dt>创作平台</dt><dd lang="en">ChatGPT</dd>
+          <dt>AI 作者</dt><dd lang="en">GPT-6.3 Astra</dd>
+          <dt>思考强度 <small lang="en">Reasoning Effort</small></dt><dd lang="en">Persistent</dd>
+        </dl>
         <div class="links">
           <a href="./umbra/" target="_blank" rel="noopener">↗ 在线体验</a>
           <a href="./umbra/index.html" download="UMBRA.html">↓ 离线 HTML</a>
