@@ -766,19 +766,93 @@
   html.js .pane:not(.ready) > .scroll-hint { visibility: hidden; }
   /* 分屏内的板块不再需要自己的上下留白，垂直位置由分屏居中决定 */
   .pane #videos, .pane #photos, .pane #projects, .pane #ai { padding-top: 0; padding-bottom: 0; }
-  .ai-credit {
+  /* AI 作品画廊：不影响普通项目卡片。 */
+  .ai-gallery {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 5px 12px;
-    padding-top: 12px;
-    margin: 12px 0;
-    border-top: 1px solid var(--border);
-    font-size: 12px;
-    line-height: 1.45;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 28px);
   }
-  .ai-credit dt { color: var(--muted); }
-  .ai-credit dt small { display: block; font-size: 11px; }
-  .ai-credit dd { color: var(--text); overflow-wrap: anywhere; }
+  .ai-work {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .ai-work:focus-within, .ai-work:hover { border-color: var(--border-strong); }
+  .ai-cover {
+    display: block;
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .ai-cover:focus-visible { outline-offset: -4px; z-index: 1; }
+  .ai-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.36s ease;
+  }
+  .ai-cover:hover img { transform: scale(1.035); }
+  .ai-cover-mark {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 12px 12px auto auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.26);
+    background: rgba(7,11,20,0.76);
+    color: #fff;
+    font-size: 16px;
+  }
+  .ai-work-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: clamp(15px, 2.2vw, 23px);
+  }
+  .ai-work-kind { color: var(--accent-ink); font: 600 11px/1.4 var(--mono); letter-spacing: .07em; }
+  .ai-work h3 { color: var(--text); font-size: clamp(19px, 2vw, 24px); line-height: 1.25; }
+  .ai-work p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+  .ai-credits {
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+    margin-bottom: 3px;
+  }
+  .ai-credits > div {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 5px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 3px 8px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 11px;
+    line-height: 1.65;
+  }
+  .ai-credits dt { color: var(--muted); }
+  .ai-credits dd { min-width: 0; color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+  .ai-work-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 3px; }
+  .ai-work-actions a { display: inline-flex; align-items: center; min-height: 34px; font-size: 13px; }
+  .ai-work-actions .ai-open { padding: 0 13px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--accent-ink); font-weight: 650; }
+  .ai-open:hover { background: var(--panel-hover); }
+  .ai-download { color: var(--muted); }
+  .ai-download:hover { color: var(--text); text-decoration: underline; }
+  @media (max-width: 760px) { .ai-gallery { grid-template-columns: minmax(0, 1fr); } }
+  @media (hover: none) { .ai-work-actions a { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .ai-cover img { transition: none; } }
   /* .snap 由 JS 在分屏脚本初始化时加上（见 pageSync.syncSnap）。
      早期版本只在「每一屏都装得进视口」时才加，怕 mandatory 把超高屏的内容卡在屏外；
      2026-10-05 实测证明不会（项目屏高出视口 1080px 时仍能停在其间、仍能滚到底），
@@ -1217,36 +1291,45 @@
     <div class="sec-head">
       <span class="idx" data-n="3">03</span><h2 id="aiH">AI 作品</h2><span class="line"></span>
     </div>
-    <div class="feat-grid">
-      <article class="feat">
-        <a class="stretch" href="./umbra/" target="_blank" rel="noopener" aria-label="打开 UMBRA · 本影黑洞模拟器"></a>
-        <span class="ptag">Simulation · Three.js</span>
-        <h3>UMBRA · 本影</h3>
-        <p>实时黑洞模拟：旋转视角，观察引力透镜与吸积盘的多重像。</p>
-        <dl class="ai-credit">
-          <dt>创作平台</dt><dd lang="en">ChatGPT</dd>
-          <dt>AI 作者</dt><dd lang="en">GPT-6.3 Astra</dd>
-          <dt>思考强度 <small lang="en">Reasoning Effort</small></dt><dd lang="en">Persistent</dd>
-        </dl>
-        <div class="links">
-          <a href="./umbra/" target="_blank" rel="noopener">↗ 在线体验</a>
-          <a href="./umbra/index.html" download="UMBRA.html">↓ 离线 HTML</a>
+    <div class="ai-gallery">
+      <article class="ai-work">
+        <a class="ai-cover" href="./umbra/" target="_blank" rel="noopener" aria-label="在线体验 UMBRA · 本影">
+          <img src="./assets/ai-works/umbra.webp" width="960" height="540" loading="lazy" decoding="async" alt="黑洞阴影周围被引力弯曲的橙金色吸积盘">
+          <span class="ai-cover-mark" aria-hidden="true">↗</span>
+        </a>
+        <div class="ai-work-body">
+          <span class="ai-work-kind">Simulation · Three.js</span>
+          <h3>UMBRA · 本影</h3>
+          <p>实时黑洞模拟：旋转视角，观察引力透镜与吸积盘的多重像。</p>
+          <dl class="ai-credits">
+            <div><dt>平台</dt><dd lang="en">ChatGPT</dd></div>
+            <div><dt>AI 作者</dt><dd lang="en">GPT-6.3 Astra</dd></div>
+            <div><dt lang="en" title="思考强度">Reasoning Effort</dt><dd lang="en">Persistent</dd></div>
+          </dl>
+          <div class="ai-work-actions">
+            <a class="ai-open" href="./umbra/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a class="ai-download" href="./umbra/index.html" download="UMBRA.html">↓ 离线 HTML</a>
+          </div>
         </div>
       </article>
-
-      <article class="feat">
-        <a class="stretch" href="./sunshower-harbor/" target="_blank" rel="noopener" aria-label="打开太阳雨中的小渔港堤岸"></a>
-        <span class="ptag">Diorama · Three.js</span>
-        <h3>太阳雨中的小渔港堤岸</h3>
-        <p>日式动画风格的 3D 微缩渔港。转动视角，看阳光、雨滴和水面的倒影。</p>
-        <dl class="ai-credit">
-          <dt>创作平台</dt><dd lang="en">Google Antigravity</dd>
-          <dt>AI 作者</dt><dd lang="en">Gemini 4 Carbon</dd>
-          <dt>思考强度 <small lang="en">Reasoning Effort</small></dt><dd lang="en">High</dd>
-        </dl>
-        <div class="links">
-          <a href="./sunshower-harbor/" target="_blank" rel="noopener">↗ 在线体验</a>
-          <a href="./sunshower-harbor/index.html" download="sunshower-harbor-standalone.html">↓ 离线 HTML</a>
+      <article class="ai-work">
+        <a class="ai-cover" href="./sunshower-harbor/" target="_blank" rel="noopener" aria-label="在线体验太阳雨中的小渔港堤岸">
+          <img src="./assets/ai-works/sunshower-harbor.webp" width="960" height="540" loading="lazy" decoding="async" alt="太阳雨中的青绿色渔港水面与日式微缩堤岸">
+          <span class="ai-cover-mark" aria-hidden="true">↗</span>
+        </a>
+        <div class="ai-work-body">
+          <span class="ai-work-kind">Diorama · Three.js</span>
+          <h3>太阳雨中的小渔港堤岸</h3>
+          <p>日式动画风格的 3D 微缩渔港。转动视角，看阳光、雨滴和水面的倒影。</p>
+          <dl class="ai-credits">
+            <div><dt>平台</dt><dd lang="en">Google Antigravity</dd></div>
+            <div><dt>AI 作者</dt><dd lang="en">Gemini 4 Carbon</dd></div>
+            <div><dt lang="en" title="思考强度">Reasoning Effort</dt><dd lang="en">High</dd></div>
+          </dl>
+          <div class="ai-work-actions">
+            <a class="ai-open" href="./sunshower-harbor/" target="_blank" rel="noopener">在线体验 ↗</a>
+            <a class="ai-download" href="./sunshower-harbor/index.html" download="sunshower-harbor-standalone.html">↓ 离线 HTML</a>
+          </div>
         </div>
       </article>
     </div>
