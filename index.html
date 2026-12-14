@@ -208,7 +208,7 @@
     transition: width 0.25s;
   }
   .nav-links a:hover::after { width: 100%; }
-  /* 星芒按钮：AI 入口的唯一形态 —— 只留一枚十字星芒，不带文字，
+  /* 星芒按钮：「AI 眼中的我」入口，只留一枚十字星芒，不带文字，
      点进去是 ai-profile/gate.html 的问答页。与 .nav-gh 同一套
      胶囊骨架（1px 边框 / 999px 圆角 / hover 抬 1px），只是把 padding 换成
      正方形尺寸，视觉重量和左右邻居保持一致。
@@ -765,7 +765,7 @@
   html.js .pane:not(.ready) > .pane-inner,
   html.js .pane:not(.ready) > .scroll-hint { visibility: hidden; }
   /* 分屏内的板块不再需要自己的上下留白，垂直位置由分屏居中决定 */
-  .pane #videos, .pane #photos, .pane #projects { padding-top: 0; padding-bottom: 0; }
+  .pane #videos, .pane #photos, .pane #projects, .pane #ai { padding-top: 0; padding-bottom: 0; }
   /* .snap 由 JS 在分屏脚本初始化时加上（见 pageSync.syncSnap）。
      早期版本只在「每一屏都装得进视口」时才加，怕 mandatory 把超高屏的内容卡在屏外；
      2026-10-05 实测证明不会（项目屏高出视口 1080px 时仍能停在其间、仍能滚到底），
@@ -872,6 +872,7 @@
        下划线 ::after 原本 bottom:-6px 是相对 24px 高的盒子算的，
        盒子变高后要往里收，否则它会被 padding 顶到离文字很远的地方。 */
     .nav-links a { min-height: 44px; padding: 0 8px; }
+    .nav-links a[href="#ai"] { min-width: 44px; justify-content: center; }
     .nav-links a::after { bottom: 6px; }
     /* 主题切换：38 → 44 */
     .theme-toggle { width: 44px; height: 44px; }
@@ -959,14 +960,12 @@
     <!-- 板块跳转工具条放在左上角；社交入口集中在首屏主按钮区（见 .cta-row），
          主题切换独立放在右上角。 -->
     <div class="nav-links">
-      <!-- AI 入口只有这一枚：纯图标星芒，点进去是 ai-profile/gate.html 的问答页。
-           解锁后也**不**在这里额外长出一个带文字的胶囊 —— 入口形态始终唯一，
-           导航宽度恒定，不会因为解锁与否而变宽。
-           右侧三个是页内锚点（视频/摄影/项目），靠位置先做区分，再靠胶囊边框二次区分。 -->
+      <!-- 星芒进入「AI 眼中的我」；右侧四项是站内作品分区。 -->
       <a class="nav-spark" href="ai-profile/gate.html" aria-label="打开「AI眼中的我」" title="打开「AI眼中的我」"><i class="spark" aria-hidden="true"></i></a>
       <a href="#videos">视频</a>
       <a href="#photos">摄影</a>
       <a href="#projects">项目</a>
+      <a href="#ai" aria-label="AI 作品">AI</a>
     </div>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换日间/夜间主题" title="切换主题">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -975,11 +974,7 @@
   </nav>
 
   <main>
-  <!-- 第一屏 = 介绍 + 01 视频；第二屏 = 02 摄影 + 03 项目 + 页脚。
-       两块 .pane 各占一屏高度，由 scroll-snap 吸附切换（CSS / JS 里都有说明）。
-       .pane 用 div 而不是 section：它纯粹是「一屏」这个排版单位，本身没有标题也没有语义，
-       写成 section 会让里面的 <section id="videos"> 变成 section 套 section。
-       <main> 下真正的地标是 header / #videos / #projects / footer，这些才该是 sectioning 元素。 -->
+  <!-- 三块分屏：介绍与视频、摄影与项目、AI 作品与页脚。 -->
   <div class="pane" id="pane-videos">
   <div class="pane-inner"><div class="pane-body">
   <header class="hero container">
@@ -1076,17 +1071,6 @@
       <span class="idx" data-n="2">02</span><h2 id="projectsH">项目</h2><span class="line"></span>
     </div>
     <div class="feat-grid">
-      <article class="feat">
-        <a class="stretch" href="./umbra/" target="_blank" rel="noopener" aria-label="打开 UMBRA · 本影黑洞模拟器"></a>
-        <span class="ptag">Simulation · Three.js</span>
-        <h3>UMBRA · 本影</h3>
-        <p>实时黑洞模拟：旋转视角，观察引力透镜与吸积盘的多重像。</p>
-        <div class="links">
-          <a href="./umbra/" target="_blank" rel="noopener">↗ 在线体验</a>
-          <a href="./umbra/index.html" download="UMBRA.html">↓ 离线 HTML</a>
-        </div>
-      </article>
-
       <article class="feat">
         <a class="stretch" href="https://dc1024.github.io/pixel-composer-cn/" target="_blank" rel="noopener" aria-label="打开 Pixel Composer CN 站点"></a>
         <span class="ptag">Tool · Python</span>
@@ -1211,6 +1195,29 @@
 
   </div></div>
   <!-- 同上：第二屏解析完，放开它自己 -->
+  <script>document.currentScript.parentElement.classList.add("ready");</script>
+  </div>
+
+  <div class="pane" id="pane-ai">
+  <div class="pane-inner"><div class="pane-body">
+  <section id="ai" class="container" aria-labelledby="aiH">
+    <div class="sec-head">
+      <span class="idx" data-n="3">03</span><h2 id="aiH">AI 作品</h2><span class="line"></span>
+    </div>
+    <div class="feat-grid">
+      <article class="feat">
+        <a class="stretch" href="./umbra/" target="_blank" rel="noopener" aria-label="打开 UMBRA · 本影黑洞模拟器"></a>
+        <span class="ptag">Simulation · Three.js</span>
+        <h3>UMBRA · 本影</h3>
+        <p>实时黑洞模拟：旋转视角，观察引力透镜与吸积盘的多重像。</p>
+        <div class="links">
+          <a href="./umbra/" target="_blank" rel="noopener">↗ 在线体验</a>
+          <a href="./umbra/index.html" download="UMBRA.html">↓ 离线 HTML</a>
+        </div>
+      </article>
+    </div>
+  </section>
+  </div></div>
   <script>document.currentScript.parentElement.classList.add("ready");</script>
   <footer class="container">
     <p>© <span id="year"></span> DC · 用 <span class="heart">♥</span> 与开源工具搭建 · <a href="https://github.com/DC1024/DC1024.github.io" target="_blank" rel="noopener">GitHub</a></p>
