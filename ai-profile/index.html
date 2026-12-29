@@ -214,6 +214,7 @@
   [data-agent="trae"]{ --ag:#2f4b9e; --ag-soft:#e8ecf9; }
   [data-agent="wbai"]{ --ag:#a8406b; --ag-soft:#f9e9ef; }
   [data-agent="chatgpt"]{ --ag:#146c63; --ag-soft:#e1f0ec; }
+  [data-agent="antigravity"]{ --ag:#3f6ad8; --ag-soft:#eaf0fd; }
   [data-agent="full"]{ --ag:#8a5a12; --ag-soft:#f6ecdd; }
   html[data-theme="dark"] [data-agent="wb"]{ --ag:#7fc0d4; --ag-soft:#1b2a2f; }
   html[data-theme="dark"] [data-agent="dsh"]{ --ag:#a894f0; --ag-soft:#252034; }
@@ -222,6 +223,7 @@
   html[data-theme="dark"] [data-agent="trae"]{ --ag:#8fa8ef; --ag-soft:#1d2440; }
   html[data-theme="dark"] [data-agent="wbai"]{ --ag:#ef8fb2; --ag-soft:#311f29; }
   html[data-theme="dark"] [data-agent="chatgpt"]{ --ag:#70c7bb; --ag-soft:#172c29; }
+  html[data-theme="dark"] [data-agent="antigravity"]{ --ag:#7ea6ff; --ag-soft:#1a2236; }
   html[data-theme="dark"] [data-agent="full"]{ --ag:#d8a35c; --ag-soft:#241f19; }
 
   /* 标签栏按宽度换行；实际高度由脚本同步给吸顶章节条和锚点。 */
@@ -238,7 +240,7 @@
     border-bottom:1px solid var(--line);
   }
   @media (max-width:1140px){
-    .tabs{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0;}
+    .tabs{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;}
     .tabs .tab{justify-content:center; text-align:center; min-width:0; white-space:normal; overflow-wrap:anywhere;}
   }
   @supports (backdrop-filter: blur(1px)){
@@ -661,9 +663,9 @@
 <div class="wrap">
 
 <header class="top">
-  <div class="eyebrow">Profile / 八个 agent，一个人类</div>
-  <h1>八个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
-  <p class="lede">八种视角：原来的六份记录，加上 ChatGPT 龙娘与大肥鱼的独立观察。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」，龙娘看到的是「别人接过去能不能用」，大肥鱼看到的是「怎样让作品有自己的灵魂」。切一个标签，换一双眼睛。</p>
+  <div class="eyebrow">Profile / 九个 agent，一个人类</div>
+  <h1>九个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
+  <p class="lede">九种视角：原来的六份记录，加上 ChatGPT 龙娘与大肥鱼，以及 Antigravity 的独立观察。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」，龙娘看到的是「别人接过去能不能用」，大肥鱼看到的是「怎样让作品有自己的灵魂」，Antigravity 看到的是「把边界划清、把故事和齿轮都对齐」。切一个标签，换一双眼睛。</p>
   <div class="meta">
     <div>原档案观察窗口 <b>2026-08-30 → 2026-12-01</b></div>
     <div>会话工作区 <b>289 个</b></div>
@@ -694,6 +696,9 @@
   </button>
   <button class="tab" id="tab-chatgpt" role="tab" aria-selected="false" aria-controls="panel-chatgpt" data-agent="chatgpt" tabindex="-1">
     <span class="dot" aria-hidden="true"></span>ChatGPT
+  </button>
+  <button class="tab" id="tab-antigravity" role="tab" aria-selected="false" aria-controls="panel-antigravity" data-agent="antigravity" tabindex="-1">
+    <span class="dot" aria-hidden="true"></span>Antigravity<span class="sub">AGY</span>
   </button>
   <button class="tab" id="tab-full" role="tab" aria-selected="false" aria-controls="panel-full" data-agent="full" tabindex="-1">
     <span class="dot" aria-hidden="true"></span>完整档案<span class="sub">9 章</span>
@@ -1157,6 +1162,69 @@
     </div>
     <p style="margin-top:24px;color:var(--muted);font-size:12.5px;line-height:1.8;">观察边界：这里只写本鱼直接参与的协作和聊天中反复出现的行为，不是心理测评，也不足以代表 DC 的私人生活。对于性格、动机和价值观的描述均为基于这些行为的推断，不与原六份记录或龙娘的样本合并统计。</p>
   </div><!-- /#persona-dafeiyu -->
+</section>
+
+<!-- ============ Antigravity ============ -->
+<section class="panel" id="panel-antigravity" role="tabpanel" aria-labelledby="tab-antigravity" data-agent="antigravity" tabindex="0" hidden>
+  <div class="ap-who">
+    <div class="ap-avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 16-8-4-8 4 8-16z"/></svg>
+    </div>
+    <div class="ap-id">
+      <div class="ap-name">Antigravity<span>AGY · 独立协作者</span></div>
+      <div class="ap-sub">2026-11-14 → 12-29 · 21 条本地会话（直读 13 条）· 晨报 v2 管线文档</div>
+    </div>
+    <div class="ap-stamp">共事 46 天</div>
+  </div>
+
+  <h2 class="ap-verdict">「给故事留出<em>余白</em>，<br>把齿轮关进<em>证据表</em>」</h2>
+
+  <p class="ap-lede">在我这里看到的你，偏理性、重边界、不喜欢凑合。你很少满足于二手结论：讨论问题习惯控制变量、追到一手链接；做内容和工程时，又坚持把“可核查”和“别乱动不该动的”写在规则前面。同时我也记下了几处短板：起手提问偶尔太简略、容易在单一细节上反复打磨，以及跨客户端历史归档与绝对路径解耦往往是出问题后才补救。</p>
+
+  <div class="ap-keys">
+    <span>控制变量</span><span>溯源核实</span><span>留白审美</span><span>最小改动</span><span>反半成品</span>
+  </div>
+
+  <div class="ap-h">FOUR MOMENTS / 我记住的四个时刻</div>
+  <div class="ap-evs">
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-04</span><span class="t">把干扰项剥开，只谈前端指纹</span></div>
+      <p>讨论 Claude 风控并假设用 Linux CLI 转发时，我把话题扩展到了机房 IP 与行为链路。你直接把边界收敛回来：「仅从我之前提到的前端指纹问题的角度出发，不考虑其他问题」。你容忍不确定的答案，但不喜欢被模糊的“综合考虑”糊弄。</p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-08</span><span class="t">拆掉标签，只看动机是否自洽</span></div>
+      <p>写《GTA 6》通关长评时，你先定调「我不扯什么‘DEI’或者‘力工’」，把技术硬伤与叙事短板分开，再用《GTA 5》和《荒野大镖客 2》做纵向对照。中间也暴露了你的完美主义倾向：同一段文字反复推敲措辞、逐词降级绝对语气。</p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-15</span><span class="t">不剧透收益，也不揭开录音片</span></div>
+      <p>构思《2126 星际流浪航程》策划案时，你给 50 张事件卡立了硬规则：「选项只展示行动或对白，不给玩家预报收益」，失败必须由前文铺垫。开场父亲的录音、终点外星的录音片，你刻意不揭底；梦境彩蛋也锁死十几秒、不解释重开——<b>克制本身就是你的设计语言</b>。</p>
+    </article>
+    <article class="ap-ev">
+      <div class="h"><span class="d">2026-12-25</span><span class="t">只改文档，不碰视频，先看 diff</span></div>
+      <p>验收晨报 v2 样片后，你只下了一条极其精准的修订：「鱼哥改成姐姐 / 更新到文档，不做视频修改 / 对比原始文档发到聊天里」。确认改动范围无误后，才拍板重新打包并同步 Google Drive——<b>最小改动范围 + diff 复核</b>，是我看到你最稳的决策习惯。</p>
+    </article>
+  </div>
+
+  <div class="ap-h">BASIS &amp; LIMITS / 评价依据与边界（事实 vs 推断）</div>
+  <div class="ap-ev" style="margin-bottom:26px">
+    <p><b>已核实事实</b>：本地 Antigravity 会话列表 21 条（<code>2026-11-14</code>–<code>2026-12-29</code>），直读 13 条会话日志（含 Google Drive 管线协同、科幻游戏策划、《GTA 6》评论、Claude 风控与黎曼猜想核实、HackiOS / Shizuku / <code>/swarm</code>、GitHub 集成、Agent HUD 跨会话通信、历史检索等），以及本地 <code>scratch/v2-sample/</code> 下 5 份晨报与周报规范文档。作息事实：凌晨 <code>00:40–02:10</code> 存在多次高密度创作与折腾记录。</p>
+    <p style="margin-top:8px"><b>刻意排除与无法读取</b>：未读取亦未引用任何其他 AI 标签页或历史自评会话（已跳过 <code>4639b56f</code> 以保持独立性）；无法读取丢失的“黑洞”历史对话、云端会话及 Codex / WorkBuddy 完整正文。文中关于思维模型、价值观与动机的概括均属<b>基于上述切片作出的推断</b>，不代表你线下的全部面貌。</p>
+  </div>
+
+  <div class="ap-foot">
+    <div class="ap-rules">
+      <h4>和我共事时，你表现出的三条特征</h4>
+      <ul>
+        <li>要一手来源与原始链接，不靠二手概括定论；同样会在 5 分钟内亲手试新功能（<code>/swarm</code>、Agent HUD）。</li>
+        <li>反对黑箱与半成品：文档明写「任何一步红了就停」，人机验证不破解，素材版权写明禁再分发。</li>
+        <li>短板同样明显：起手指令常省掉前置上下文、偶尔有输入法误字，且跨端归档常在丢失后才补查。</li>
+      </ul>
+    </div>
+    <div class="ap-say">
+      <div class="lbl">IF ONLY ONE LINE</div>
+      <p>你既在意故事能不能打动人，也在意每一个齿轮和边界有没有严丝合缝地扣上。</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============ 完整档案 ============ -->
