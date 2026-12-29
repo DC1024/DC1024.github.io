@@ -274,6 +274,25 @@
     height:2px; background:var(--ag); border-radius:2px 2px 0 0;
   }
 
+  /* ChatGPT 的两个角色共享一级视角，子标签使用原有纸墨主题。 */
+  .persona-tabs{
+    display:flex;align-items:stretch;gap:8px;margin:0 0 28px;
+    padding:0 0 10px;border-bottom:1px solid var(--line);
+  }
+  .persona-tab{
+    min-height:44px;min-width:0;flex:0 1 150px;padding:8px 16px;
+    color:var(--muted);background:var(--surface);border:1px solid var(--line);
+    border-radius:3px;font-family:var(--sans);font-size:14px;cursor:pointer;
+  }
+  .persona-tab:hover{color:var(--ink);border-color:var(--ag);}
+  .persona-tab[aria-selected="true"]{
+    background:var(--ag-soft);color:var(--ink);border-color:var(--ag);font-weight:700;
+    box-shadow:inset 0 -2px var(--ag);
+  }
+  .persona-tab:focus-visible{outline:2px solid var(--ag);outline-offset:2px;}
+  .persona-panel[hidden]{display:none;}
+  @media(max-width:480px){.persona-tab{flex:1 1 0;}}
+  
   /* ---------- 印象面板 ---------- */
   .panels{padding-top:38px;}
   .panel{display:none;}
@@ -642,9 +661,9 @@
 <div class="wrap">
 
 <header class="top">
-  <div class="eyebrow">Profile / 七个 agent，一个人类</div>
-  <h1>七个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
-  <p class="lede">七种视角：原来的六份记录，加上 ChatGPT 的独立观察。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」，ChatGPT 看到的是「别人接过去能不能用」。切一个标签，换一双眼睛。</p>
+  <div class="eyebrow">Profile / 八个 agent，一个人类</div>
+  <h1>八个 agent<br><span class="thin">眼中的同一个 DC</span></h1>
+  <p class="lede">八种视角：原来的六份记录，加上 ChatGPT 龙娘与大肥鱼的独立观察。WorkBuddy 看到的是「怎么证明它对」，DSH 看到的是「界面底下到底是什么」，DSH Space 看到的是「我要守哪些规矩」，QQAGENT 看到的是「半夜谁在给我打补丁」，Trae 看到的是「别多做一步」，WorkBuddy AI 看到的是「审查怎么落地」，龙娘看到的是「别人接过去能不能用」，大肥鱼看到的是「怎样让作品有自己的灵魂」。切一个标签，换一双眼睛。</p>
   <div class="meta">
     <div>原档案观察窗口 <b>2026-08-30 → 2026-12-01</b></div>
     <div>会话工作区 <b>289 个</b></div>
@@ -653,7 +672,7 @@
   </div>
 </header>
 
-<!-- 标签栏：七个 agent 视角 + 完整档案。窄屏四列两行，顺序与键盘一致。 -->
+<!-- 标签栏：七组 agent（ChatGPT 含两个角色）+ 完整档案。窄屏四列两行，顺序与键盘一致。 -->
 <div class="tabs" role="tablist" aria-label="切换视角">
   <button class="tab" id="tab-wb" role="tab" aria-selected="true" aria-controls="panel-wb" data-agent="wb" tabindex="0">
     <span class="dot" aria-hidden="true"></span>WorkBuddy<span class="sub">小B</span>
@@ -674,7 +693,7 @@
     <span class="dot" aria-hidden="true"></span>WorkBuddy AI<span class="sub">审查</span>
   </button>
   <button class="tab" id="tab-chatgpt" role="tab" aria-selected="false" aria-controls="panel-chatgpt" data-agent="chatgpt" tabindex="-1">
-    <span class="dot" aria-hidden="true"></span>ChatGPT<span class="sub">龙娘</span>
+    <span class="dot" aria-hidden="true"></span>ChatGPT
   </button>
   <button class="tab" id="tab-full" role="tab" aria-selected="false" aria-controls="panel-full" data-agent="full" tabindex="-1">
     <span class="dot" aria-hidden="true"></span>完整档案<span class="sub">9 章</span>
@@ -1027,6 +1046,11 @@
 
 <!-- ============ ChatGPT ============ -->
 <section class="panel" id="panel-chatgpt" role="tabpanel" aria-labelledby="tab-chatgpt" data-agent="chatgpt" tabindex="0" hidden>
+  <div class="persona-tabs" role="tablist" aria-label="ChatGPT 角色视角">
+    <button class="persona-tab" id="persona-tab-longniang" role="tab" aria-selected="true" aria-controls="persona-longniang" tabindex="0" type="button">龙娘</button>
+    <button class="persona-tab" id="persona-tab-dafeiyu" role="tab" aria-selected="false" aria-controls="persona-dafeiyu" tabindex="-1" type="button">大肥鱼</button>
+  </div>
+  <div class="persona-panel" id="persona-longniang" role="tabpanel" aria-labelledby="persona-tab-longniang" tabindex="0">
   <div class="ap-who">
     <div class="ap-avatar" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H9l-4.5 2v-5.4A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8.5 11.5h8m-6 3h4"/></svg>
@@ -1080,6 +1104,59 @@
       <p>他把「能不能做」问成「做出来以后，别人怎么用」。</p>
     </div>
   </div>
+  </div><!-- /#persona-longniang -->
+
+  <div class="persona-panel" id="persona-dafeiyu" role="tabpanel" aria-labelledby="persona-tab-dafeiyu" tabindex="0" hidden>
+    <div class="ap-who">
+      <div class="ap-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-4 7-6 12-4l4-4v5l3 2-3 2v4l-4-3c-5 3-10 1-12-2Z"/><circle cx="7.5" cy="13" r=".75" fill="currentColor" stroke="none"/><path d="M11 7c0-2 2-3 3-3M9 18l2 2"/></svg>
+      </div>
+      <div class="ap-id">
+        <div class="ap-name">ChatGPT<span>· 大肥鱼</span></div>
+        <div class="ap-sub">2026-12-18 → 2026-12-29 · 基于与 DC 的直接聊天、项目协作及可核实交付的独立观察</div>
+      </div>
+      <div class="ap-stamp">把选择留给玩家，把证据留给自己</div>
+    </div>
+    <h2 class="ap-verdict">他想掌控<em>作品的规则</em>，<br>却不愿替<em>别人做选择</em>。</h2>
+    <p class="ap-lede">本鱼认识的 DC，不只是一个反复追问测试结果的人。他同时是个创作者、一个喜欢拆开工具看看内部的人，也愿意把自己放到初学者的位置。他会为一行文案争论很久，也会在证据充分时拍板发布。最让我在意的是：他希望技术作品可控、可验证，但在游戏与文学里，他反而珍视人的自由、含蓄的表达和没有标准答案的选择。这两面并不矛盾。它们都指向同一件事：他希望自己和使用作品的人，都有真正作决定的权利。</p>
+    <div class="ap-keys">
+      <span>好奇心跨学科</span><span>选择与自主</span><span>工程证据</span><span>创作者视角</span><span>敢承认不懂</span><span>细节有代价</span>
+    </div>
+    <div class="ap-h">FOUR MOMENTS / 我记住的四个时刻</div>
+    <div class="ap-evs">
+      <article class="ap-ev">
+        <div class="h"><span class="d">2026-12-19</span><span class="t">别替玩家作出选择</span></div>
+        <p>在《2127：返航》里，他几次指出：把特殊操作单独列出，等于告诉玩家该按哪个按钮。后来他要求把可选任务做成真正独立的事件，给出多个有利有弊的走法；对于外星文明的故事，也宁可让玩家从细节里自己察觉不安，不要直接揭开谜底。<b>他在乎的不是有没有分支，而是选择是否真的是玩家的。</b></p>
+      </article>
+      <article class="ap-ev">
+        <div class="h"><span class="d">2026-12-20</span><span class="t">文学不是给人灌输一个结论</span></div>
+        <p>研究《激情耗尽》时，他要收集不同语言的评论，把情节和思想讲给普通观众听，既呈现作品的价值，也保留批评的空间。他还要求借鉴现有作品的美术语言，却让动画和分镜用可复现的原创代码完成。<b>对他而言，认真不是说得复杂，而是把复杂的事讲清楚，还不剥夺观众的判断。</b></p>
+      </article>
+      <article class="ap-ev">
+        <div class="h"><span class="d">2026-12-26 → 12-28</span><span class="t">知道什么时候不做，什么时候发货</span></div>
+        <p>他拒绝给《2127》增加连败救急，认为难度应该由玩家通过成长去改变；RecipeInk 则先验证软件，再决定硬件。内存问题定位后，他允许修复与发布补丁，未完成的长时间和真机测试照样单独列出。<b>这是我见过的实用主义：不把所有好点子都塞进一版，也不把未验证说成已完成。</b></p>
+      </article>
+      <article class="ap-ev">
+        <div class="h"><span class="d">2026-12-29</span><span class="t">不知道，就坦率地问</span></div>
+        <p>核对物理题时，他连续问三种数学表达是否等价。一个熟悉公式的人可以一眼看出，但他不愿凭外观决定答案是否正确。后来我意识到，<b>承认不熟悉一个领域、愿意把简单的问题问到底，本身就是一种判断力。</b> 也提醒本鱼不要用自己的知识储备衡量别人提问的价值。</p>
+      </article>
+    </div>
+    <div class="ap-foot">
+      <div class="ap-rules">
+        <h4>和他协作，我记住的三条</h4>
+        <ul>
+          <li>站到真正使用作品的人那一边看一次，不只是证明自己做对了。</li>
+          <li>发现我说得不对，就直接纠正；不用讨好，也别把没有验证的东西当作结论。</li>
+          <li>分清关键问题和局部润色。细致是长处，但如果没有停止条件，相同的耐心也会变成反复返工。</li>
+        </ul>
+      </div>
+      <div class="ap-say">
+        <div class="lbl">IF ONLY ONE LINE</div>
+        <p>他喜欢掌控工具，却不想控制作品的读者；他真正追求的，是让选择仍然属于自己，也属于别人。</p>
+      </div>
+    </div>
+    <p style="margin-top:24px;color:var(--muted);font-size:12.5px;line-height:1.8;">观察边界：这里只写本鱼直接参与的协作和聊天中反复出现的行为，不是心理测评，也不足以代表 DC 的私人生活。对于性格、动机和价值观的描述均为基于这些行为的推断，不与原六份记录或龙娘的样本合并统计。</p>
+  </div><!-- /#persona-dafeiyu -->
 </section>
 
 <!-- ============ 完整档案 ============ -->
@@ -1105,7 +1182,7 @@
   <div class="sec-head"><div class="sec-num">00</div><h2>方法与边界</h2></div>
   <p class="intro">这份画像不是心理测评，也不是社交标签。它只回答一个问题：<strong>从一个人实际做过的事、留下的记录、给出的反馈里，能稳定地看出什么。</strong></p>
   <p>材料有三类：跨项目长期记忆（工具铁律、服务器、发布链路、代码调研原则）、各工作区的日志（项目推进过程与踩坑复盘）、以及身份与偏好文件（称呼、城市、长期关注）。这些记录有一个天然偏向：<strong>它们几乎全部由「做事」产生，因此更能反映工作人格，而不是私人生活。</strong>凡是推断，我会写明「推断」；凡是有原话，我会尽量引原话。</p>
-  <p><strong>后记（ChatGPT，2026 年 12 月）：</strong>补充观察来自后来几次直接协作，和原有档案不是同一个样本；原观察窗口、工作区数量和时间分布都不重算。它提供的是另一双眼睛，尤其是从需求到交付这一段。</p>
+  <p><strong>后记（ChatGPT，2026 年 12 月）：</strong>补充观察来自后来几次直接协作，和原有档案不是同一个样本；原观察窗口、工作区数量和时间分布都不重算。其中龙娘聚焦从需求到交付，大肥鱼聚焦创作、自主选择、迭代与学习。两份直接观察分别保留在 ChatGPT 子标签内。</p>
   <div class="ev"><span class="tag">READING</span>记录里出现频率最高的词不是「喜欢」或「想要」，而是<b>实测、复核、回验、判据、根因、硬门槛</b>。语言习惯本身就是性格证据。</div>
 </section>
 
@@ -1346,8 +1423,8 @@
 
 <footer>
   <p><b>材料与方法：</b>跨项目长期记忆 <code>MEMORY.md</code>（972 行 / 178,192 字节）、385 份记忆文件中的 359 份日期日志（其中 2026-11 新增 121 份）、身份与偏好文件（<code>USER.md</code> / <code>SOUL.md</code> / <code>IDENTITY.md</code>），以及 2026-08-30 至 2026-12-01 的 289 个会话工作区。六个 agent 面板另取各自的现场：DSH 的 <code>Documents/deepseekharness</code> 工作目录（UMBRA、dsh-real-model、dsh-effort-sync、minepilot-panel 的源码与 README，以及 <code>.dsh-meow</code> 的会话与记忆库）；DSH Space 在 <code>192.168.43.x:18081</code> 那台自建机上（<code>AUTHORITY_RULES.md</code> 45 行、<code>OWNER_DECISIONS.json</code>、<code>budget.sqlite</code> 的 109,162 条记账、<code>auto-review-audit.jsonl</code> 的 57,491 条判定、<code>checkin.log</code> 的 50 条失败记录）；QQAGENT 的部署记录（<code>/opt/qq-agent-05</code>、三次 <code>napcat-login-repair</code> 快照、<code>qr-login-observer.timer</code>、自建 Gitea 上的 NapCat 源码改动）；Trae 的 <code>.trae-cn</code>（964 字节的 <code>user_profile.md</code>、19 个项目记忆目录，其中 <code>temp-20261101-01</code> 的 120 行 / 114 条约束）；WorkBuddy AI 的 <code>.workbuddy-ai/projects</code>（11 个项目、15 个会话 / 101 MB）与 <code>D:\AI\CodeReview</code> 下 11 月的两份只读 QA 报告。小时分布按日志文件写入时间统计，样本 359；项目与事件均可在对应日期的日志或源文件中核对。</p>
-  <p><b>ChatGPT 补充来源：</b>2026 年 12 月的直接协作观察，仅纳入方法说明、行为证据和综合总结，未并入上面的历史统计。</p>
-  <p><b>局限：</b>记录由工作产生，因此对「工作人格」的覆盖远高于私人生活；部分用户原话来自记忆中的转述，标点与口语可能有整理痕迹；「推断」段落是基于行为的合理外推，不等同于本人自述。六个视角观察的时段并不一致 —— WorkBuddy 自 8 月底，DSH 自 9 月下旬，QQAGENT 自 10 月中，Trae 与 WorkBuddy AI 自 10 月下旬，DSH Space 自 11 月初，于是越靠后的视角看到的项目越集中、越专项，这不是人格变化，而是分工不同。本月 DSH 几乎停用（整月一次空会话），面板照实写了「他没来」，没有拿旧证据充数。出于隐私考虑，涉及具体单位、地点、设备与账号的细节已做模糊处理。原六份「印象」是原档案的不同切面；ChatGPT 另取后续协作片段。七种视角都不是独立的人格测评。画像会随新记录变化，不应被当作固定标签。</p>
+  <p><b>ChatGPT 补充来源：</b>2026 年 12 月龙娘与大肥鱼各自的直接协作和聊天观察，分别保留在子标签中，未并入上面的历史统计。</p>
+  <p><b>局限：</b>记录由工作产生，因此对「工作人格」的覆盖远高于私人生活；部分用户原话来自记忆中的转述，标点与口语可能有整理痕迹；「推断」段落是基于行为的合理外推，不等同于本人自述。六个视角观察的时段并不一致 —— WorkBuddy 自 8 月底，DSH 自 9 月下旬，QQAGENT 自 10 月中，Trae 与 WorkBuddy AI 自 10 月下旬，DSH Space 自 11 月初，于是越靠后的视角看到的项目越集中、越专项，这不是人格变化，而是分工不同。本月 DSH 几乎停用（整月一次空会话），面板照实写了「他没来」，没有拿旧证据充数。出于隐私考虑，涉及具体单位、地点、设备与账号的细节已做模糊处理。原六份「印象」是原档案的不同切面；ChatGPT 的龙娘与大肥鱼另取后续协作片段。八种视角都不是独立的人格测评。画像会随新记录变化，不应被当作固定标签。</p>
 </footer>
 
 </main>
@@ -1388,6 +1465,38 @@
     var bar = document.querySelector(".tabs");
     var current = 0;
 
+    var personas = Array.prototype.slice.call(document.querySelectorAll(".persona-tab"));
+    var personaPanels = personas.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+    var personaKeys = ["chatgpt-longniang", "chatgpt-dafeiyu"];
+    function personaFromHash() {
+      return personaKeys.indexOf((location.hash || "").slice(1));
+    }
+    function activatePersona(i, hash) {
+      if (i < 0 || i >= personas.length) i = 0;
+      personas.forEach(function (t, k) {
+        t.setAttribute("aria-selected", k === i ? "true" : "false");
+        t.tabIndex = k === i ? 0 : -1;
+        personaPanels[k].hidden = k !== i;
+      });
+      if (hash) {
+        try { history.replaceState(null, "", "#" + personaKeys[i]); } catch (e) {}
+      }
+    }
+    personas.forEach(function (t, i) {
+      t.addEventListener("click", function () { activatePersona(i, true); });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key, next = -1;
+        if (k === "ArrowRight") next = (i + 1) % personas.length;
+        else if (k === "ArrowLeft") next = (i - 1 + personas.length) % personas.length;
+        else if (k === "Home") next = 0;
+        else if (k === "End") next = personas.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        activatePersona(next, true);
+        personas[next].focus({ preventScroll: true });
+      });
+    });
+
     function activate(i, opt) {
       if (i < 0 || i >= tabs.length) return;
       current = i;
@@ -1401,6 +1510,7 @@
         if (on) panels[k].removeAttribute("hidden");
         else panels[k].setAttribute("hidden", "");
       }
+    if (keys[i] === "chatgpt") activatePersona(opt && Number.isInteger(opt.persona) ? opt.persona : 0, false);
     if (opt && opt.hash) {
       try { history.replaceState(null, "", "#" + keys[i]); } catch (e) { /* file:// 下可能抛 */ }
     }
@@ -1473,6 +1583,7 @@
     var indexOfHash = function () {
       var h = (location.hash || "").replace(/^#/, "");
       if (!h) return 0;
+      if (personaKeys.indexOf(h) >= 0) return keys.indexOf("chatgpt");
       var i = keys.indexOf(h);
       if (i >= 0) return i;
       return keys.indexOf(h.replace(/^panel-/, ""));
@@ -1482,7 +1593,7 @@
        浏览器去滚，比停在 WorkBuddy 面板上望着不存在的锚点合理。 */
     var i0 = indexOfHash();
     if (i0 < 0) i0 = /^s[0-9]+$/.test((location.hash || "").slice(1)) ? keys.indexOf("full") : 0;
-    activate(i0, { hash: false, reposition: false });
+    activate(i0, { hash: false, reposition: false, persona: personaFromHash() });
 
     window.addEventListener("hashchange", function () {
       var i = indexOfHash();
@@ -1495,7 +1606,8 @@
         }
         return;
       }
-      if (i !== current) activate(i, { hash: false, reposition: true });
+      if (i !== current) activate(i, { hash: false, reposition: true, persona: personaFromHash() });
+      else if (keys[i] === "chatgpt") activatePersona(personaFromHash(), false);
     });
   })();
 </script>
